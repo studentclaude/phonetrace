@@ -1,14 +1,16 @@
 # Durum
 
 ## Tamamlanan
-- Repo, Gradle iskeleti (AGP 9.3.2 / Gradle 9.7.1 / Kotlin 2.3.0).
-- `:core`: model, normalizasyon+tekilleştirme, SyncPlanner, kural tabanlı analiz + Türkçe anlatım, istatistik, CSV/JSON/rapor metni.
+- `:core`: model, normalizasyon + deterministik ID ile tekilleştirme, SyncPlanner, kural tabanlı Türkçe analiz, istatistik, CSV/JSON/rapor metni.
+- `:app`: Room/DataStore, SyncEngine (izin, saat, yeniden başlatma, kesinti, silme tabanı), WorkManager, canlı izleme servisi (şarj + ivmeölçer), 9 ekran, biyometrik kilit, CSV/JSON/PDF dışa aktarma, saklama süresi, tümünü silme.
+- GitHub Actions: core + app unit test, lint, debug APK, INTERNET izni kontrolü, etiketle Release.
 
 ## Testler
-- `:core:test` 34/34 geçti (yerel).
+- CI #1 yeşil (core 34 + Robolectric 11 test, lint geçti).
+- Emülatör/enstrümantasyon testi yok.
 
-## Bilinen sorunlar
-- Android modülü henüz yok.
+## Bilinen sorunlar / doğrulanamayanlar
+- Gerçek cihaz davranışları (README listesi), pil tüketimi, sensör davranışı doğrulanmadı.
 
 ## Sıradaki adım
-- `:app` modülü (Room, WorkManager, ekranlar) ve GitHub Actions.
+- Gerçek cihaz geri bildirimine göre eşik ve metin ayarı; isteğe bağlı emülatör testi.

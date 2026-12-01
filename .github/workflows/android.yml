@@ -31,6 +31,18 @@ jobs:
       - name: Testler, lint ve debug APK
         run: ./gradlew :core:test :app:testDebugUnitTest :app:lintDebug :app:assembleDebug --continue --stacktrace
 
+      - name: Test özeti
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import glob, re
+          t = f = 0
+          for p in glob.glob('**/build/test-results/**/TEST-*.xml', recursive=True):
+              m = re.search(r'tests="(\d+)" skipped="\d+" failures="(\d+)" errors="(\d+)"', open(p).read())
+              t += int(m[1]); f += int(m[2]) + int(m[3])
+          print(f"Toplam test: {t}, başarısız: {f}")
+          PY
+
       - name: INTERNET izni olmadığını doğrula
         run: |
           AAPT2=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/aapt2

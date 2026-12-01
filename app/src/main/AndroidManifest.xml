@@ -11,6 +11,10 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- WorkManager ağ kısıtı kullanılmıyor; kütüphanenin eklediği ağ durumu izni kaldırılır. -->
+    <uses-permission
+        android:name="android.permission.ACCESS_NETWORK_STATE"
+        tools:node="remove" />
 
     <!-- Uygulama adlarını gösterebilmek için başlatılabilir uygulamaların görünürlüğü. -->
     <queries>
