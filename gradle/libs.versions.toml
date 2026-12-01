@@ -11,6 +11,7 @@ room = "2.8.3"
 work = "2.10.0"
 datastore = "1.2.0"
 biometric = "1.1.0"
+fragment = "1.8.5"
 coroutines = "1.10.1"
 junit = "4.13.2"
 robolectric = "4.16"
@@ -36,6 +37,7 @@ room-testing = { module = "androidx.room:room-testing", version.ref = "room" }
 work-runtime-ktx = { module = "androidx.work:work-runtime-ktx", version.ref = "work" }
 work-testing = { module = "androidx.work:work-testing", version.ref = "work" }
 datastore-preferences = { module = "androidx.datastore:datastore-preferences", version.ref = "datastore" }
+fragment = { module = "androidx.fragment:fragment-ktx", version.ref = "fragment" }
 biometric = { module = "androidx.biometric:biometric", version.ref = "biometric" }
 coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
 coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
